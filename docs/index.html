@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCPro Admin Citas - Sistema de Gestión Veterinaria | Francisco José Herreros</title>
+    <meta name="description" content="Sistema moderno de administración de pacientes veterinarios desarrollado con React, TypeScript y Zustand. Gestión eficiente para clínicas veterinarias.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <header class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="https://pcprogramacion.es/wp-content/uploads/2021/02/cropped-logo-bueno-1.webp" alt="PC Programación" class="h-10 w-10">
+                    <span class="text-xl font-bold text-gray-800">PC Programación</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-indigo-600 transition-colors">Inicio</a>
+                    <a href="#funcionalidades" class="text-gray-600 hover:text-indigo-600 transition-colors">Funcionalidades</a>
+                    <a href="#tecnologias" class="text-gray-600 hover:text-indigo-600 transition-colors">Tecnologías</a>
+                    <a href="#contacto" class="text-gray-600 hover:text-indigo-600 transition-colors">Contacto</a>
+                    <a href="https://pcprogramacion.es" target="_blank" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Ver Más Proyectos
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg text-white pt-24 pb-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 animate-fade-in-up">
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6">
+                        PCPro Admin Citas
+                    </h1>
+                    <h2 class="text-2xl lg:text-3xl mb-6 text-indigo-200">
+                        La forma inteligente de gestionar pacientes veterinarios
+                    </h2>
+                    <p class="text-xl mb-8 text-indigo-100 leading-relaxed">
+                        Sistema moderno de gestión veterinaria desarrollado con React, TypeScript y las mejores prácticas de desarrollo frontend. 
+                        Una solución completa para clínicas que buscan digitalizar y optimizar su gestión de pacientes.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="https://peaceful-bienenstitch-7db858.netlify.app/" target="_blank" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Ver Aplicación
+                        </a>
+                        <a href="https://franhr.pcprogramacion.es/" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition-colors inline-flex items-center justify-center">
+                            <i class="fas fa-folder-open mr-2"></i>
+                            Más Proyectos
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-12">
+                    <div class="relative">
+                        <img src="6.png" alt="PCPro Admin Citas - Captura Principal" class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrusel de Screenshots -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Explora Todas las Funcionalidades</h2>
+                <p class="text-xl text-gray-600">Descubre cómo cada componente te ayuda a gestionar eficientemente tu clínica veterinaria</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto" x-data="carousel()">
+                <div class="overflow-hidden rounded-2xl shadow-2xl">
+                    <div class="flex transition-transform duration-500 ease-in-out" :style="`transform: translateX(-${currentSlide * 100}%)`">
+                        <!-- Slide 1 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="1.png" alt="Formulario de Registro" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Formulario Intuitivo</h3>
+                                <p class="text-gray-600">Registro rápido y sencillo de pacientes con validación en tiempo real y campos optimizados para el flujo de trabajo veterinario.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="2.png" alt="Lista de Pacientes" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Gestión Centralizada</h3>
+                                <p class="text-gray-600">Visualiza todos tus pacientes en una interfaz limpia y organizada con opciones de edición y eliminación instantáneas.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 3 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="3.png" alt="Edición de Datos" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Edición Rápida</h3>
+                                <p class="text-gray-600">Modifica la información de cualquier paciente con formularios pre-rellenados y actualizaciones en tiempo real.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 4 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="4.png" alt="Notificaciones" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Feedback Inmediato</h3>
+                                <p class="text-gray-600">Sistema de notificaciones elegantes que confirman cada acción realizada para una experiencia de usuario fluida.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 5 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="5.png" alt="Diseño Responsive" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Diseño Responsive</h3>
+                                <p class="text-gray-600">Interfaz completamente adaptable que funciona perfectamente en dispositivos móviles, tablets y escritorio.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 6 -->
+                        <div class="w-full flex-shrink-0">
+                            <div class="bg-gray-100 aspect-video flex items-center justify-center">
+                                <img src="6.png" alt="Persistencia de Datos" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 bg-white">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Persistencia Automática</h3>
+                                <p class="text-gray-600">Los datos se guardan automáticamente en el navegador, manteniendo la información segura entre sesiones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles del carrusel -->
+                <button @click="prevSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition-all">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button @click="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition-all">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Indicadores -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <button @click="currentSlide = index" :class="currentSlide === index ? 'bg-indigo-600' : 'bg-gray-300'" class="w-3 h-3 rounded-full transition-colors"></button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidades Clave -->
+    <section id="funcionalidades" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Funcionalidades Principales</h2>
+                <p class="text-xl text-gray-600">Todo lo que necesitas para gestionar tu clínica veterinaria</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Registro de Pacientes</h3>
+                    <p class="text-gray-600">Añade nuevos pacientes con información completa: nombre, cuidador, contacto, fecha de cita y síntomas detallados.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Edición Instantánea</h3>
+                    <p class="text-gray-600">Modifica cualquier información de pacientes existentes con formularios pre-rellenados y validación en tiempo real.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-list-ul"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Lista Organizada</h3>
+                    <p class="text-gray-600">Visualiza todos los pacientes en una interfaz limpia con acceso rápido a todas las funciones de gestión.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Persistencia Automática</h3>
+                    <p class="text-gray-600">Los datos se guardan automáticamente en el navegador, manteniéndose seguros entre sesiones de trabajo.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Notificaciones Elegantes</h3>
+                    <p class="text-gray-600">Sistema de feedback inmediato que confirma cada acción realizada con notificaciones toast profesionales.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-indigo-600 text-4xl mb-6">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Totalmente Responsive</h3>
+                    <p class="text-gray-600">Interfaz adaptable que funciona perfectamente en móviles, tablets y escritorio para trabajar desde cualquier lugar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios (Desafío -> Solución) -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Soluciones Técnicas Implementadas</h2>
+                <p class="text-xl text-gray-600">Decisiones de desarrollo y arquitectura del proyecto</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Comparativa 1 -->
+                <div class="space-y-8">
+                    <div class="bg-red-50 p-8 rounded-2xl border-l-4 border-red-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-times text-red-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-red-700">Desafío: Gestión de Estado Compleja</h3>
+                        </div>
+                        <p class="text-red-600">Manejar el estado de múltiples formularios y listas de pacientes de manera eficiente sin prop drilling.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-8 rounded-2xl border-l-4 border-green-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-check text-green-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-green-700">Solución: Zustand Store</h3>
+                        </div>
+                        <p class="text-green-600">Implementación de Zustand para gestión de estado global ligera y eficiente, con persistencia automática en localStorage.</p>
+                    </div>
+                </div>
+                
+                <!-- Comparativa 2 -->
+                <div class="space-y-8">
+                    <div class="bg-red-50 p-8 rounded-2xl border-l-4 border-red-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-times text-red-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-red-700">Desafío: Validación de Formularios</h3>
+                        </div>
+                        <p class="text-red-600">Validar formularios complejos con múltiples campos y proporcionar feedback inmediato al usuario.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-8 rounded-2xl border-l-4 border-green-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-check text-green-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-green-700">Solución: React Hook Form</h3>
+                        </div>
+                        <p class="text-green-600">Uso de React Hook Form para validación eficiente, mejor rendimiento y experiencia de usuario optimizada.</p>
+                    </div>
+                </div>
+                
+                <!-- Comparativa 3 -->
+                <div class="space-y-8">
+                    <div class="bg-red-50 p-8 rounded-2xl border-l-4 border-red-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-times text-red-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-red-700">Desafío: Tipado y Escalabilidad</h3>
+                        </div>
+                        <p class="text-red-600">Mantener la calidad del código y prevenir errores en tiempo de desarrollo en una aplicación creciente.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-8 rounded-2xl border-l-4 border-green-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-check text-green-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-green-700">Solución: TypeScript Estricto</h3>
+                        </div>
+                        <p class="text-green-600">Implementación de TypeScript con configuración estricta para desarrollo seguro y mantenible a largo plazo.</p>
+                    </div>
+                </div>
+                
+                <!-- Comparativa 4 -->
+                <div class="space-y-8">
+                    <div class="bg-red-50 p-8 rounded-2xl border-l-4 border-red-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-times text-red-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-red-700">Desafío: Rendimiento y Build</h3>
+                        </div>
+                        <p class="text-red-600">Necesidad de tiempos de desarrollo rápidos y builds optimizados para producción.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-8 rounded-2xl border-l-4 border-green-500">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-check text-green-500 text-2xl mr-4"></i>
+                            <h3 class="text-xl font-bold text-green-700">Solución: Vite + SWC</h3>
+                        </div>
+                        <p class="text-green-600">Uso de Vite con SWC para desarrollo ultrarrápido y builds optimizados con hot module replacement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Tecnológico -->
+    <section id="tecnologias" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Stack Tecnológico</h2>
+                <p class="text-xl text-gray-600">Tecnologías modernas utilizadas en el desarrollo</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-blue-500 text-5xl mb-6">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">React 19.1.1</h3>
+                    <p class="text-gray-600">Biblioteca principal para la construcción de la interfaz de usuario con los últimos hooks y características.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-blue-600 text-5xl mb-6">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">TypeScript 5.8.3</h3>
+                    <p class="text-gray-600">Tipado estático para desarrollo seguro y mantenible con las últimas características del lenguaje.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-purple-600 text-5xl mb-6">
+                        <img src="https://repository-images.githubusercontent.com/180328715/fca49300-e7f1-11ea-9f51-cfd949b31560" alt="Zustand Logo" class="w-16 h-16 mx-auto">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Zustand 5.0.8</h3>
+                    <p class="text-gray-600">Gestión de estado global ligera y eficiente con persistencia automática en localStorage.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-pink-500 text-5xl mb-6">
+                        <i class="fas fa-wpforms"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">React Hook Form</h3>
+                    <p class="text-gray-600">Manejo eficiente de formularios con validación en tiempo real y mejor rendimiento.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-cyan-500 text-5xl mb-6">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Tailwind CSS 4.1.13</h3>
+                    <p class="text-gray-600">Framework de CSS utilitario para diseño responsive y desarrollo rápido de interfaces.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-yellow-500 text-5xl mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Vite 7.1.2</h3>
+                    <p class="text-gray-600">Build tool moderno para desarrollo ultrarrápido con hot module replacement y builds optimizados.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-orange-500 text-5xl mb-6">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">React Toastify</h3>
+                    <p class="text-gray-600">Sistema de notificaciones elegantes para feedback inmediato y mejor experiencia de usuario.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="text-green-500 text-5xl mb-6">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">ESLint + SWC</h3>
+                    <p class="text-gray-600">Herramientas de calidad de código y compilación rápida para un desarrollo profesional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información del Desarrollador -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Sobre el Desarrollador</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-6">Francisco José Herreros</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-globe text-indigo-600 text-xl"></i>
+                                <a href="https://www.pcprogramacion.es" target="_blank" class="text-gray-600 hover:text-indigo-600 transition-colors">www.pcprogramacion.es</a>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-envelope text-indigo-600 text-xl"></i>
+                                <a href="mailto:desarrollo@pcprogramacion.es" class="text-gray-600 hover:text-indigo-600 transition-colors">desarrollo@pcprogramacion.es</a>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-phone text-indigo-600 text-xl"></i>
+                                <span class="text-gray-600">628639355</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-map-marker-alt text-indigo-600 text-xl"></i>
+                                <span class="text-gray-600">Valencia, España</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-8">Habilidades Demostradas</h4>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h5 class="font-bold text-gray-800 mb-4">Frontend Moderno</h5>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• React 19 + Hooks</li>
+                                <li>• TypeScript Avanzado</li>
+                                <li>• Responsive Design</li>
+                                <li>• Performance Optimization</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h5 class="font-bold text-gray-800 mb-4">Gestión de Estado</h5>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• Zustand Implementation</li>
+                                <li>• Local Storage Persistence</li>
+                                <li>• State Architecture</li>
+                                <li>• Data Flow Optimization</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h5 class="font-bold text-gray-800 mb-4">Herramientas</h5>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• Vite + SWC</li>
+                                <li>• ESLint Configuration</li>
+                                <li>• Git Workflow</li>
+                                <li>• Build Optimization</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h5 class="font-bold text-gray-800 mb-4">UX/UI</h5>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• Tailwind CSS</li>
+                                <li>• Component Design</li>
+                                <li>• User Experience</li>
+                                <li>• Accessibility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Preguntas Frecuentes</h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto" x-data="faq()">
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(0)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Qué tecnologías se utilizaron en este proyecto?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 0 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 0" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">El proyecto utiliza React 19.1.1, TypeScript 5.8.3, Zustand para gestión de estado, React Hook Form para formularios, Tailwind CSS para estilos, y Vite como build tool. Todas son tecnologías modernas y ampliamente adoptadas en la industria.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(1)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Es responsive y funciona en móviles?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 1 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 1" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">Sí, la aplicación está completamente optimizada para dispositivos móviles, tablets y escritorio. Utiliza un diseño mobile-first con Tailwind CSS para garantizar una experiencia perfecta en cualquier tamaño de pantalla.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(2)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Los datos se guardan automáticamente?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 2 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 2" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">Sí, la aplicación implementa persistencia automática usando localStorage del navegador. Todos los datos de pacientes se guardan automáticamente y se mantienen disponibles entre sesiones, incluso después de cerrar el navegador.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(3)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Qué hace especial a este proyecto?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 3 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 3" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">Este proyecto demuestra el uso de las mejores prácticas modernas de React: gestión de estado eficiente con Zustand, formularios optimizados con React Hook Form, tipado estricto con TypeScript, y una arquitectura escalable y mantenible.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(4)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Se puede personalizar para otras industrias?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 4 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 4" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">Absolutamente. La arquitectura modular y el uso de TypeScript hacen que sea fácil adaptar la aplicación para gestión de clientes en cualquier industria: consultorios médicos, salones de belleza, talleres mecánicos, etc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <button @click="toggle(5)" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                            <span class="text-lg font-semibold text-gray-800">¿Está disponible el código fuente?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open === 5 ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open === 5" x-collapse class="px-8 pb-6">
+                            <p class="text-gray-600">El código está disponible para revisión y demostración. Para proyectos comerciales o licencias de uso, puedes contactarme directamente a través de desarrollo@pcprogramacion.es para discutir las opciones disponibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">¿Listo para tu próximo proyecto?</h2>
+                <p class="text-xl mb-12 text-indigo-100">
+                    Especializado en desarrollo frontend moderno con React, TypeScript y las mejores prácticas de la industria. 
+                    Disponible para proyectos freelance y colaboraciones.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 mb-16">
+                    <a href="mailto:desarrollo@pcprogramacion.es" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                        <i class="fas fa-envelope mr-2"></i>
+                        Contactar por Email
+                    </a>
+                    <a href="https://franhr.pcprogramacion.es/" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition-colors inline-flex items-center justify-center">
+                        <i class="fas fa-folder-open mr-2"></i>
+                        Ver Portfolio Completo
+                    </a>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="flex items-center justify-center space-x-4">
+                        <i class="fas fa-code text-3xl text-indigo-200"></i>
+                        <span class="text-lg">Código Limpio</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-4">
+                        <i class="fas fa-rocket text-3xl text-indigo-200"></i>
+                        <span class="text-lg">Entrega Rápida</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-4">
+                        <i class="fas fa-comments text-3xl text-indigo-200"></i>
+                        <span class="text-lg">Comunicación Fluida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Información del desarrollador -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="https://pcprogramacion.es/wp-content/uploads/2021/02/cropped-logo-bueno-1.webp" alt="PC Programación" class="h-10 w-10">
+                        <span class="text-xl font-bold">PC Programación</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Desarrollo web moderno especializado en React, TypeScript y tecnologías frontend de vanguardia.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/franciscojoseherreros/" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="https://github.com/franHR11" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/franhrgames/" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/franhrgames" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#funcionalidades" class="text-gray-400 hover:text-white transition-colors">Funcionalidades</a></li>
+                        <li><a href="#tecnologias" class="text-gray-400 hover:text-white transition-colors">Tecnologías</a></li>
+                        <li><a href="https://pcprogramacion.es" target="_blank" class="text-gray-400 hover:text-white transition-colors">Más Proyectos</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Servicios -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Servicios</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>Desarrollo Frontend</li>
+                        <li>Aplicaciones React</li>
+                        <li>TypeScript Development</li>
+                        <li>Responsive Design</li>
+                        <li>Optimización Performance</li>
+                    </ul>
+                </div>
+                
+                <!-- Contacto -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contacto</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-globe text-indigo-400"></i>
+                            <a href="https://www.pcprogramacion.es" target="_blank" class="text-gray-400 hover:text-white transition-colors">www.pcprogramacion.es</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-indigo-400"></i>
+                            <a href="mailto:desarrollo@pcprogramacion.es" class="text-gray-400 hover:text-white transition-colors">desarrollo@pcprogramacion.es</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-indigo-400"></i>
+                            <span class="text-gray-400">628639355</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-indigo-400"></i>
+                            <span class="text-gray-400">Valencia, España</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-tools text-indigo-400"></i>
+                            <span class="text-gray-400">Soporte disponible en la web</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2025 Francisco José Herreros - PC Programación. Todos los derechos reservados.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidad</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Términos de Uso</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carrusel
+        function carousel() {
+            return {
+                currentSlide: 0,
+                slides: [1, 2, 3, 4, 5, 6],
+                autoplayInterval: null,
+                
+                init() {
+                    this.startAutoplay();
+                },
+                
+                nextSlide() {
+                    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+                    this.resetAutoplay();
+                },
+                
+                prevSlide() {
+                    this.currentSlide = this.currentSlide === 0 ? this.slides.length - 1 : this.currentSlide - 1;
+                    this.resetAutoplay();
+                },
+                
+                startAutoplay() {
+                    this.autoplayInterval = setInterval(() => {
+                        this.nextSlide();
+                    }, 4000);
+                },
+                
+                resetAutoplay() {
+                    clearInterval(this.autoplayInterval);
+                    this.startAutoplay();
+                }
+            }
+        }
+        
+        // FAQ
+        function faq() {
+            return {
+                open: null,
+                
+                toggle(index) {
+                    this.open = this.open === index ? null : index;
+                }
+            }
+        }
+        
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+        
+        // Observar elementos cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsToAnimate = document.querySelectorAll('section > div');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
